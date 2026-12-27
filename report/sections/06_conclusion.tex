@@ -1,0 +1,11 @@
+\section{Kết luận và hướng phát triển}
+
+\subsection{Kết luận}
+% [TV3] Tóm tắt 3 kết luận định lượng chính: sự vượt trội của Fusion so với Camera-only/LiDAR-only, độ bền vững khi 1 cảm biến suy giảm, và sự đánh đổi tốc độ/chính xác.
+
+\subsection{Hướng phát triển}
+\begin{itemize}
+    \item Đánh giá mở rộng trên toàn bộ tập \texttt{val} (150 scenes, 6.019 keyframes) của \texttt{nuScenes}.
+    \item Triển khai mô hình hợp nhất tầng đặc trưng như \texttt{BEVFusion}~\cite{liu2023bevfusion} hoặc \texttt{TransFusion}~\cite{bai2022transfusion} khi có tài nguyên GPU lớn hơn.
+    \item Kết hợp thông tin theo thời gian (tracking đa vật thể 3D) và kiểm thử trên các điều kiện thời tiết thực tế (mưa, sương mù, ban đêm).
+\end{itemize}

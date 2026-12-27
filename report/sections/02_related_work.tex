@@ -1,0 +1,26 @@
+\section{Các nghiên cứu liên quan}
+
+\subsection{Phát hiện vật thể 3D từ Camera}
+% [TV2] Tổng quan FCOS3D, BEVDet, nhược điểm suy đoán độ sâu đơn mắt.
+
+\subsection{Phát hiện vật thể 3D từ LiDAR}
+% [TV2] Tổng quan PointPillars, SECOND/VoxelNet, CenterPoint.
+
+\subsection{Hợp nhất đa phương thức Camera--LiDAR}
+% [TV2] Phân loại Early/Data fusion (PointPainting~\cite{vora2020pointpainting}), Feature/BEV fusion (TransFusion~\cite{bai2022transfusion}, BEVFusion~\cite{liu2023bevfusion}), và Decision/Late fusion (Hungarian~\cite{kuhn1955hungarian} + WBF~\cite{solovyev2021wbf}).
+
+\subsection{So sánh điểm mạnh và điểm yếu}
+\begin{table}[H]
+\centering
+\caption{So sánh tổng quan các phương thức nhận thức 3D.}
+\begin{tabular}{p{3.0cm}p{4.3cm}p{4.3cm}p{3.0cm}}
+\toprule
+\textbf{Phương thức} & \textbf{Ưu điểm} & \textbf{Hạn chế} & \textbf{Đại diện} \\
+\midrule
+Camera-only & Giàu ngữ nghĩa, chi phí thấp, nhận diện xa tốt về mặt phân lớp & Thiếu độ sâu chính xác, nhạy sáng/thời tiết xấu & FCOS3D~\cite{wang2021fcos3d} \\
+LiDAR-only & Hình học 3D chuẩn, ổn định khi thiếu sáng & Thưa ở xa, thiếu thông tin màu/kết cấu, chi phí cao & PointPillars~\cite{lang2019pointpillars} \\
+Feature Fusion & Chia sẻ đặc trưng sâu, độ chính xác SOTA & Nặng VRAM, khó biên dịch CUDA, nhạy hiệu chuẩn & BEVFusion~\cite{liu2023bevfusion} \\
+Late Fusion & Gọn nhẹ, mô-đun hóa, dễ giải thích \& bảo trì & Không khôi phục được đặc trưng tầng thấp bị mất & Đề tài triển khai \\
+\bottomrule
+\end{tabular}
+\end{table}

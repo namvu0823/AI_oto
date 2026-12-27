@@ -1,0 +1,24 @@
+\section{Phương pháp thực hiện}
+
+\subsection{Pipeline tổng thể}
+% [TV3] Chèn sơ đồ kiến trúc pipeline (Camera FCOS3D + LiDAR PointPillars -> Late Fusion -> Đánh giá nuScenes).
+
+\subsection{Kiến trúc các mô hình thành phần}
+% [TV3] Tóm tắt ngắn kiến trúc FCOS3D (ResNet-101-DCN + FPN) và PointPillars (Pillar Feature Net + 2D Backbone + SECFPN).
+
+\subsection{Tiền xử lý dữ liệu và mô phỏng suy giảm cảm biến}
+% [TV3] Mô tả hệ tọa độ nuScenes (global/ego/sensor), giảm sáng 70% camera và subsample ngẫu nhiên 50% điểm LiDAR (seed=42).
+
+\subsection{Thuật toán Late Fusion đề xuất (Hungarian + WBF 3D)}
+Cho tập hộp dự đoán 3D từ LiDAR $\mathcal{B}_L$ và Camera $\mathcal{B}_C$ đã quy đổi về cùng hệ tọa độ global của \texttt{nuScenes}, với mỗi lớp đối tượng $c$, thuật toán thực hiện:
+\begin{enumerate}
+    \item Tính ma trận chi phí khoảng cách tâm 2D trên mặt phẳng BEV: $D_{ij} = \sqrt{(x_i^L - x_j^C)^2 + (y_i^L - y_j^C)^2}$.
+    \item Giải bài toán ghép cặp tối ưu bằng thuật toán Hungarian~\cite{kuhn1955hungarian}, chỉ chấp nhận cặp có $D_{ij} \le \tau_d$.
+    \item Hợp nhất có trọng số cho cặp khớp $(b_i^L, b_j^C)$ theo $w_L' \propto w_L s_i^L$, $w_C' \propto (1-w_L) s_j^C$:
+    \begin{equation}
+        \mathbf{t}_f = w_L' \mathbf{t}_i^L + w_C' \mathbf{t}_j^C, \quad
+        \psi_f = \operatorname{atan2}\!\left(w_L'\sin\psi_i^L + w_C'\sin\psi_j^C,\; w_L'\cos\psi_i^L + w_C'\cos\psi_j^C\right).
+    \end{equation}
+    Điểm tin cậy được cộng thưởng đồng thuận $s_f = \min(1,\, w_L s_i^L + (1-w_L) s_j^C + \delta)$.
+    \item Giữ lại box chỉ LiDAR phát hiện với hệ số suy giảm nhẹ và box chỉ Camera phát hiện khi vượt ngưỡng $\tau_{\text{cam}}$, sau đó áp dụng BEV center-distance NMS.
+\end{enumerate}

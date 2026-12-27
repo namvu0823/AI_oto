@@ -1,0 +1,37 @@
+\section{Kết quả và thảo luận}
+
+\subsection{Kết quả định lượng tổng thể}
+\begin{table}[H]
+\centering
+\caption{So sánh hiệu quả các mô hình trên tập \texttt{nuScenes mini\_val} (điền từ \texttt{results/metrics\_summary.csv}).}
+\begin{tabular}{lcccccccc}
+\toprule
+\textbf{Mô hình / Kịch bản} & \textbf{mAP$\uparrow$} & \textbf{NDS$\uparrow$} & \textbf{mATE$\downarrow$} & \textbf{mASE$\downarrow$} & \textbf{mAOE$\downarrow$} & \textbf{mAVE$\downarrow$} & \textbf{mAAE$\downarrow$} & \textbf{FPS$\uparrow$} \\
+\midrule
+FCOS3D (Clean) & -- & -- & -- & -- & -- & -- & -- & -- \\
+PointPillars (Clean) & -- & -- & -- & -- & -- & -- & -- & -- \\
+Late Fusion (Tuned) & -- & -- & -- & -- & -- & -- & -- & -- \\
+\midrule
+FCOS3D (Cam tối 70\%) & -- & -- & -- & -- & -- & -- & -- & -- \\
+Late Fusion (Cam tối 70\%) & -- & -- & -- & -- & -- & -- & -- & -- \\
+PointPillars (LiDAR 50\%) & -- & -- & -- & -- & -- & -- & -- & -- \\
+Late Fusion (LiDAR 50\%) & -- & -- & -- & -- & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% Sau Ngày 5, bỏ comment để nhúng biểu đồ từ results/figures/:
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=0.9\linewidth]{fig_map_nds_comparison.pdf}
+%     \caption{So sánh mAP và NDS trên tập nuScenes mini\_val.}
+% \end{figure}
+
+\subsection{Phân tích theo khoảng cách và tốc độ suy luận}
+% [TV1 + TV2] Nhúng bảng metrics_by_distance.csv (0-20m, 20-40m, >40m) và speed_benchmark.csv.
+
+\subsection{So sánh định tính và phân tích trường hợp lỗi}
+% [TV3] Chèn ảnh 4 cột (GT / Cam / LiDAR / Fusion) cho 2 frame tốt nhất và 1 failure case.
+
+\subsection{Đối chiếu với công bố gốc và thảo luận hạn chế}
+% [TV2 + TV3] Nêu rõ hạn chế cỡ mẫu nhỏ (mini_val = 2 scenes, 81 keyframes), đánh giá trade-off giữa Late Fusion và Feature Fusion (BEVFusion~\cite{liu2023bevfusion}).

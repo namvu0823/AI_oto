@@ -1,0 +1,17 @@
+\section{Thực nghiệm}
+
+\subsection{Cơ sở dữ liệu (nuScenes v1.0-mini)}
+% [TV1] Mô tả nuScenes~\cite{caesar2020nuscenes}: 10 scenes, 404 keyframes, mini_train (8 scenes) / mini_val (2 scenes: scene-0103, scene-0916), kết quả kiểm tra overlap split và hình EDA (eda_overview.pdf).
+
+\subsection{Chỉ số đánh giá (Metrics)}
+Chỉ số tổng hợp \texttt{NDS} của \texttt{nuScenes} được định nghĩa như sau:
+\begin{equation}
+    \text{NDS} = \frac{1}{10} \left[ 5 \cdot \text{mAP} + \sum_{tp \in \mathcal{TP}} \left(1 - \min(1,\, tp)\right) \right],
+\end{equation}
+trong đó $\mathcal{TP} = \{\text{mATE}, \text{mASE}, \text{mAOE}, \text{mAVE}, \text{mAAE}\}$ là năm sai số True Positive trung bình.
+
+\subsection{Thiết lập phần cứng và môi trường huấn luyện/suy luận}
+% [TV2] Ghi rõ cấu hình Google Colab Free (Tesla T4 16 GB), phiên bản torch/cuda/mmcv/mmdet3d, nguồn checkpoint pretrained và seed=42.
+
+\subsection{Quy trình tối ưu tham số Late Fusion}
+% [TV2] Mô tả grid search trên mini_train (8 scenes) để tránh rò rỉ dữ liệu lên mini_val (2 scenes).

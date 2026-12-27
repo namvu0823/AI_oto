@@ -1,0 +1,66 @@
+# Cấu hình thống nhất cho đề tài 3.1: Camera-LiDAR Fusion trên nuScenes v1.0-mini
+
+project:
+  name: "camera_lidar_fusion_nuscenes"
+  seed: 42
+
+dataset:
+  version: "v1.0-mini"
+  dataroot_colab: "/content/drive/MyDrive/AI_oto_fusion/data/nuscenes"
+  train_split: "mini_train"   # 8 scenes (~323 samples) - dùng để grid search Late Fusion
+  val_split: "mini_val"       # 2 scenes (~81 samples: scene-0103, scene-0916) - dùng để đánh giá
+  classes:
+    - car
+    - truck
+    - construction_vehicle
+    - bus
+    - trailer
+    - barrier
+    - motorcycle
+    - bicycle
+    - pedestrian
+    - traffic_cone
+
+paths_colab:
+  drive_root: "/content/drive/MyDrive/AI_oto_fusion"
+  checkpoints_dir: "/content/drive/MyDrive/AI_oto_fusion/checkpoints"
+  predictions_dir: "/content/drive/MyDrive/AI_oto_fusion/results/predictions"
+  figures_dir: "/content/drive/MyDrive/AI_oto_fusion/results/figures"
+
+models:
+  camera_only:
+    name: "FCOS3D"
+    config: "configs/fcos3d/fcos3d_r101-caffe-dcn_fpn_head-gn_8xb1x_nus-3d.py"
+    checkpoint_url: "https://download.openmmlab.com/mmdetection3d/v0.1.0_models/fcos3d/fcos3d_r101_caffe_fpn_gn-head_dcn_2x8_1x_nus-mono3d_finetune/fcos3d_r101_caffe_fpn_gn-head_dcn_2x8_1x_nus-mono3d_finetune_20210717_095645-8d806dc2.pth"
+    checkpoint_file: "fcos3d_nus.pth"
+  lidar_only:
+    name: "PointPillars"
+    config: "configs/pointpillars/pointpillars_hv_secfpn_sbn-all_8xb4-2x_nus-3d.py"
+    checkpoint_url: "https://download.openmmlab.com/mmdetection3d/v1.0.0_models/pointpillars/hv_pointpillars_secfpn_sbn-all_4x8_2x_nus-3d/hv_pointpillars_secfpn_sbn-all_4x8_2x_nus-3d_20210826_225857-f19d00a3.pth"
+    checkpoint_file: "pointpillars_nus.pth"
+
+late_fusion:
+  # Tham số mặc định trước khi grid search trên mini_train
+  weight_lidar: 0.75
+  weight_camera: 0.25
+  dist_thresh: 1.5          # mét (khoảng cách tâm 2D BEV để ghép cặp Hungarian)
+  score_boost: 0.10         # thưởng độ tin cậy khi cả 2 cảm biến cùng phát hiện
+  lidar_only_decay: 0.95    # hệ số giữ lại box chỉ LiDAR thấy
+  camera_only_thresh: 0.35  # ngưỡng score tối thiểu để giữ box chỉ Camera thấy
+  camera_only_decay: 0.85   # hệ số tin cậy cho box chỉ Camera thấy
+  nms_dist_thresh: 0.6      # BEV center-distance NMS cuối cùng (mét)
+  max_boxes_per_sample: 500
+  # Lưới tìm kiếm trên mini_train
+  grid_search:
+    weight_lidar: [0.6, 0.7, 0.8]
+    dist_thresh: [1.0, 1.5, 2.0]
+    camera_only_thresh: [0.25, 0.35, 0.45]
+    score_boost: [0.05, 0.10, 0.15]
+
+stress_test:
+  camera_brightness_factor: 0.30   # giảm sáng 70% (mô phỏng đêm tối)
+  lidar_keep_ratio: 0.50           # giữ ngẫu nhiên 50% điểm LiDAR
+  distance_bins:
+    - [0.0, 20.0]
+    - [20.0, 40.0]
+    - [40.0, 100.0]

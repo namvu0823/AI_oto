@@ -1,0 +1,13 @@
+\section{Giới thiệu}
+
+\subsection{Bối cảnh và vấn đề nghiên cứu}
+% [TV1] Trình bày vai trò nhận thức 3D trong ô tô tự hành, giới hạn của camera đơn lẻ (thiếu depth, nhạy sáng) và LiDAR đơn lẻ (thưa ở xa, thiếu ngữ nghĩa màu sắc/kết cấu).
+
+\subsection{Mục tiêu đề tài}
+\begin{itemize}
+    \item Triển khai và so sánh công bằng 3 hướng: Camera-only (\texttt{FCOS3D}~\cite{wang2021fcos3d}), LiDAR-only (\texttt{PointPillars}~\cite{lang2019pointpillars}) và Camera--LiDAR Fusion (Late Fusion tự cài đặt).
+    \item Đánh giá định lượng bằng bộ chỉ số chuẩn \texttt{nuScenes} (\texttt{mAP}, \texttt{NDS}, 5 sai số TP), hiệu năng tính toán (\texttt{FPS}, \texttt{VRAM}) và độ bền vững dưới điều kiện suy giảm cảm biến.
+\end{itemize}
+
+\subsection{Đóng góp chính}
+% [TV1] Liệt kê 3 đóng góp cốt lõi của nhóm.

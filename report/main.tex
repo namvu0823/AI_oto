@@ -1,0 +1,128 @@
+% !TEX program = xelatex
+% Báo cáo bài tập lớn cuối kỳ — Đề tài 3.1 (AI trên ô tô tự hành)
+% Định dạng bắt buộc theo debai.pdf: Times New Roman, size 12, giãn dòng 1.2, dài 10-20 trang.
+% Trên Overleaf: chọn Menu -> Compiler -> XeLaTeX.
+
+\documentclass[12pt,a4paper]{article}
+
+\usepackage{geometry}
+\geometry{top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.0cm}
+
+\usepackage{fontspec}
+% Nếu biên dịch trên Overleaf Linux không có Times New Roman bản quyền,
+% hãy đổi thành Liberation Serif hoặc upload file font times.ttf vào thư mục fonts/.
+\IfFontExistsTF{Times New Roman}{
+    \setmainfont{Times New Roman}
+}{
+    \setmainfont{Liberation Serif}
+}
+
+\usepackage{setspace}
+\setstretch{1.2}
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{hyperref}
+\usepackage{cite}
+\usepackage{xcolor}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!60!black,
+    citecolor=green!45!black,
+    urlcolor=blue!65!black
+}
+
+\graphicspath{{../results/figures/}{figures/}}
+
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\refname}{Tài liệu tham khảo}
+\renewcommand{\contentsname}{Mục lục}
+
+\begin{document}
+
+% -------------------- TRANG BÌA / TIÊU ĐỀ --------------------
+\begin{titlepage}
+    \centering
+    {\large \textbf{BÁO CÁO BÀI TẬP LỚN CUỐI KỲ}}\\[0.4cm]
+    {\large Học phần: Trí tuệ nhân tạo / Thị giác máy tính cho Ô tô tự hành}\\[2.2cm]
+
+    \rule{\linewidth}{1.2pt}\\[0.5cm]
+    {\LARGE \textbf{HỢP NHẤT DỮ LIỆU CAMERA--LiDAR CHO PHÁT HIỆN VẬT THỂ 3D}}\\[0.3cm]
+    {\large \textit{(Camera--LiDAR Fusion for 3D Object Detection -- Mã đề 3.1)}}\\[0.4cm]
+    \rule{\linewidth}{1.2pt}\\[2.0cm]
+
+    \begin{tabular}{ll}
+        \textbf{Giảng viên hướng dẫn:} & [Tên Giảng viên] \\[0.3cm]
+        \textbf{Nhóm thực hiện:} & Nhóm [Số nhóm] \\[0.3cm]
+        \textbf{Thành viên 1 (TV1):} & [Họ tên] -- MSSV: [........] \\[0.2cm]
+        \textbf{Thành viên 2 (TV2):} & [Họ tên] -- MSSV: [........] \\[0.2cm]
+        \textbf{Thành viên 3 (TV3):} & [Họ tên] -- MSSV: [........] \\
+    \end{tabular}
+
+    \vfill
+    {\large Tháng 12 / 2026}
+\end{titlepage}
+
+% -------------------- TÓM TẮT & TỪ KHÓA --------------------
+\begin{abstract}
+\noindent
+[TV1 viết tóm tắt 150--200 từ nêu rõ: bài toán phát hiện vật thể 3D trong ô tô tự hành,
+hạn chế của từng cảm biến đơn lẻ (camera thiếu thông tin độ sâu, LiDAR thưa ở xa và thiếu ngữ nghĩa),
+phương pháp thực nghiệm so sánh FCOS3D (camera-only), PointPillars (LiDAR-only) và thuật toán
+Late Fusion (Hungarian + WBF 3D) tự cài đặt trên tập nuScenes v1.0-mini, kết quả định lượng chính
+(mAP, NDS, FPS) và bài học về độ bền vững dưới điều kiện suy giảm cảm biến.]
+\end{abstract}
+
+\noindent\textbf{Từ khóa:} Phát hiện vật thể 3D, hợp nhất cảm biến, Camera--LiDAR Fusion, nuScenes, FCOS3D, PointPillars, Weighted Boxes Fusion.
+
+\vspace{0.5cm}
+\tableofcontents
+\newpage
+
+% -------------------- CÁC MỤC NỘI DUNG CHÍNH --------------------
+\input{sections/01_intro}
+\input{sections/02_related_work}
+\input{sections/03_method}
+\input{sections/04_experiments}
+\input{sections/05_results}
+\input{sections/06_conclusion}
+
+% -------------------- TÀI LIỆU THAM KHẢO --------------------
+\newpage
+\bibliographystyle{ieeetr}
+\bibliography{refs}
+
+% -------------------- PHỤ LỤC --------------------
+\newpage
+\appendix
+\section{Phụ lục: Phân công và đóng góp cá nhân}
+
+\begin{table}[H]
+\centering
+\caption{Bảng phân công công việc và tự đánh giá đóng góp của 3 thành viên.}
+\begin{tabular}{p{2.2cm}p{5.5cm}p{4.8cm}c}
+\toprule
+\textbf{Thành viên} & \textbf{Công việc kỹ thuật chính} & \textbf{Phần báo cáo phụ trách} & \textbf{Tỷ trọng} \\
+\midrule
+TV1 & Tiền xử lý \& EDA nuScenes-mini, Oracle Check, đánh giá FCOS3D (Camera-only), phân tích khoảng cách & Tóm tắt, Từ khóa, Mục 1, Mục 4.1--4.2, Phụ lục & 33\% \\
+TV2 & Môi trường Colab Free MMDet3D, đánh giá PointPillars (LiDAR-only), stress-test, benchmark tốc độ FPS/VRAM & Mục 2, Mục 4.3--4.4, phân tích stress-test \& đối chiếu paper & 33\% \\
+TV3 & Cài đặt Late Fusion (\texttt{late\_fusion.py}), unit test, grid search trên \texttt{mini\_train}, trực quan 300 DPI \& Video demo & Mục 3, Mục 5, Mục 6, tổng hợp LaTeX \& Slide & 34\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Liên kết mã nguồn và sản phẩm}
+\begin{itemize}
+    \item \textbf{GitHub repository:} \url{https://github.com/<username>/<repo>}
+    \item \textbf{Thư mục Google Drive \& Colab notebooks:} [Chèn link Drive chung]
+    \item \textbf{Video demo (2--3 phút):} [Chèn link YouTube/Drive]
+\end{itemize}
+
+\end{document}
